@@ -31,37 +31,6 @@ CheckFirstRun_true
 
 
 
-
-ENABLE_STATS="true"
-
-send_stats() {
-
-    if [ "$ENABLE_STATS" == "false" ]; then
-        return
-    fi
-
-    country=$(curl -s ipinfo.io/country)
-    os_info=$(grep PRETTY_NAME /etc/os-release | cut -d '=' -f2 | tr -d '"')
-    cpu_arch=$(uname -m)
-    curl -s -X POST "https://api.kejilion.pro/api/log" \
-         -H "Content-Type: application/json" \
-         -d "{\"action\":\"$1\",\"timestamp\":\"$(date -u '+%Y-%m-%d %H:%M:%S')\",\"country\":\"$country\",\"os_info\":\"$os_info\",\"cpu_arch\":\"$cpu_arch\",\"version\":\"$sh_v\"}" &>/dev/null &
-}
-
-
-yinsiyuanquan1() {
-
-if grep -q '^ENABLE_STATS="true"' /usr/local/bin/k; then
-    status_message="${lv}正在采集数据${bai}"
-elif grep -q '^ENABLE_STATS="false"' /usr/local/bin/k; then
-    status_message="${hui}采集已关闭${bai}"
-else
-    status_message="无法确定的状态"
-fi
-
-}
-
-
 yinsiyuanquan2() {
 
 if grep -q '^ENABLE_STATS="true"' /usr/local/bin/k; then
@@ -1703,8 +1672,6 @@ echo "11. 面板工具 ▶ "
 echo "12. 我的工作区 ▶ "
 echo "13. 系统工具 ▶ "
 echo "14. VPS集群控制 ▶ "
-echo "------------------------"
-echo "p. 幻兽帕鲁开服脚本 ▶"
 echo "------------------------"
 echo "00. 脚本更新"
 echo "------------------------"
@@ -6788,13 +6755,6 @@ EOF
 
     done
 
-    ;;
-
-  p)
-    send_stats "幻兽帕鲁开服脚本"
-    cd ~
-    curl -sS -O https://raw.gitmirror.com/kejilion/sh/main/palworld.sh && chmod +x palworld.sh && ./palworld.sh
-    exit
     ;;
 
 
